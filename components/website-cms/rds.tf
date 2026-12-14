@@ -21,10 +21,10 @@ resource "aws_db_instance" "website-cms-database" {
   engine_version              = "14.22"
   identifier                  = "strapi"
   instance_class              = "db.t3.micro"
-  name                        = "strapi"
+  db_name                     = "strapi"
   final_snapshot_identifier   = "strapi-${random_string.random.result}"
   username                    = "postgres"
-  password                    = aws_ssm_parameter.db_password.value
+  password                    = data.aws_ssm_parameter.db_password.value
   backup_retention_period     = 7
   backup_window               = "07:00-09:00"
   copy_tags_to_snapshot       = true

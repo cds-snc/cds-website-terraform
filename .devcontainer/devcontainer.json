@@ -6,7 +6,7 @@
     "aws-cli": "latest",
 
     "terraform": {
-      "version": "1.6.1",
+      "version": "1.14.3",
       "tflint": "none",
       "terragrunt": "0.52.2"
     }
