@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Terraform tools
-        uses: cds-snc/terraform-tools-setup@36df0d7572a15921998170395475093c183d720a # v1.3.0
+        uses: cds-snc/terraform-tools-setup@f174437d0bea50dbbbbe50678eede73ba899a22b # v1.3.1
 
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
@@ -49,7 +49,7 @@ jobs:
               - 'terragrunt/website-cms/**'
 
       - name: configure aws credentials using OIDC
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: arn:aws:iam::773858180673:role/gh_plan_role
           role-session-name: TFPlan
@@ -57,7 +57,7 @@ jobs:
 
       - name: Terragrunt plan website-cms
         if: steps.filter.outputs.website-cms == 'true' || steps.filter.outputs.common == 'true'
-        uses: cds-snc/terraform-plan@529b272050a8f718d14c59e62b59c124eead7efc # v5.0.4
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/website-cms"
           comment-delete: "true"
